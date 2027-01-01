@@ -2,13 +2,10 @@
 layout: default
 ---
 
-<!-- Chirpy 7.2.4 의 _layouts/home.html 을 대체한다. 고정 글이 앞에 오는 순서와 페이지 나누기는 테마와 같다. -->
+<!-- Chirpy 7.2.4 의 _layouts/home.html 을 대체한다. 고정한 글은 첫 화면 위에 한 번 더 보여 주고, 목록에는 모든 글이 날짜순으로 나온다. -->
 
 {% assign pinned = site.posts | where: 'pin', 'true' %}
-{% assign normal = site.posts | where_exp: 'item', 'item.pin != true and item.hidden != true' %}
-{% assign ordered = pinned | concat: normal %}
-{% assign offset = paginator.page | minus: 1 | times: paginator.per_page %}
-{% assign posts = ordered | slice: offset, paginator.per_page %}
+{% assign posts = paginator.posts %}
 
 {% if paginator.page == 1 %}
   <div id="home-front">
@@ -22,13 +19,11 @@ layout: default
         <section class="featured" aria-labelledby="featured-title">
           <h2 id="featured-title">커피 한 잔 거리</h2>
           <div class="columns">
-            {% for post in posts %}
-              {% if post.pin %}
-                <article>
-                  <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
-                  <p>{% include post-description.html %}</p>
-                </article>
-              {% endif %}
+            {% for post in pinned limit: 3 %}
+              <article>
+                <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
+                <p>{% include post-description.html %}</p>
+              </article>
             {% endfor %}
           </div>
         </section>
@@ -55,9 +50,7 @@ layout: default
         <h2 id="recent-title">새로 풀어놓은 이야기</h2>
         <ul class="post-rows">
           {% for post in posts %}
-            {% unless post.pin %}
-              {% include home/post-row.html post=post %}
-            {% endunless %}
+            {% include home/post-row.html post=post %}
           {% endfor %}
         </ul>
         {% if paginator.total_pages > 1 %}
