@@ -63,13 +63,17 @@ const story = await tp.system.suggester(
 );
 if (!story) throw new Error("이야기 종류를 골라야 합니다");
 
+// 제목은 이모지로 시작한다. 직접 넣지 않았으면 이야기 종류의 이모지를 붙인다.
+const emoji = story.label.split(" ")[0];
+const postTitle = /^\p{Extended_Pictographic}/u.test(title) ? title : `${emoji} ${title}`;
+
 // 파일명 생성 (YYYY-MM-DD-title.md 형식)
 const fileDate = tp.date.now("YYYY-MM-DD");
 const fileName = fileDate + "-" + post_filename.toLowerCase().replace(/\s+/g, '-');
 
 // 템플릿 내용 생성 (대표 글은 pin 을 true 로 바꾸며, 최대 3편까지 고정)
 const frontMatter = `---
-title: ${JSON.stringify(title)}
+title: ${JSON.stringify(postTitle)}
 date: ${tp.date.now("YYYY-MM-DD HH:mm:00 +0900")}
 categories: [ ${story.category} ]
 tags: [ "GeekAndChill", "기깬칠" ]
