@@ -2,7 +2,8 @@
 
 source "https://rubygems.org"
 
-gem "jekyll-theme-chirpy", "~> 7.2", ">= 7.2.4"
+# _layouts/home.html 과 _includes/no-linenos.html 이 이 버전의 테마 파일을 대체한다. 올릴 때 함께 확인한다.
+gem "jekyll-theme-chirpy", "7.2.4"
 
 gem "html-proofer", "~> 5.0", group: :test
 
