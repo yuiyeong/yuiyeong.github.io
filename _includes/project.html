@@ -1,0 +1,66 @@
+{% assign project = include.project %}
+
+<section class="project">
+  <header>
+    {% if project.icon %}
+      <span class="project-icon" style="background-image: url('{{ project.icon | relative_url }}')"></span>
+    {% endif %}
+    <div>
+      <h2 id="{{ project.id }}">{{ project.name }}</h2>
+      <p>{{ project.summary }}</p>
+    </div>
+  </header>
+
+  <dl class="project-facts">
+    <div><dt>기간</dt><dd>{{ project.period }}</dd></div>
+    <div><dt>기술</dt><dd>{{ project.stack }}</dd></div>
+    <div>
+      <dt>링크</dt>
+      <dd>
+        {% for link in project.links %}<a href="{{ link.url }}">{{ link.label }}</a>{% unless forloop.last %}, {% endunless %}{% endfor %}
+      </dd>
+    </div>
+  </dl>
+
+  {{ project.intro | markdownify }}
+
+  {% if project.screenshot %}
+    <div class="project-screenshot">
+      <img src="{{ project.screenshot.src }}" alt="{{ project.screenshot.alt }}" width="{{ project.screenshot.width }}" height="{{ project.screenshot.height }}">
+    </div>
+  {% endif %}
+
+  {% if project.images %}
+    <div class="project-images">
+      {% for image in project.images %}
+        <figure>
+          <img src="{{ image.src }}" alt="{{ image.alt }}" width="600" height="1067">
+          <figcaption>{{ image.caption }}</figcaption>
+        </figure>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  {% for section in project.sections %}
+    <h3>{{ section.title }}</h3>
+    <ul>
+      {% for item in section.items %}
+        <li>{{ item | markdownify | remove: '<p>' | remove: '</p>' | strip }}</li>
+      {% endfor %}
+    </ul>
+  {% endfor %}
+
+  {% if project.table %}
+    <p class="project-table-title">{{ project.table.caption }}</p>
+    <table>
+      <thead>
+        <tr>{% for cell in project.table.head %}<th>{{ cell }}</th>{% endfor %}</tr>
+      </thead>
+      <tbody>
+        {% for row in project.table.rows %}
+          <tr>{% for cell in row %}<td>{{ cell }}</td>{% endfor %}</tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% endif %}
+</section>

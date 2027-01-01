@@ -1,0 +1,117 @@
+# Projects 탭과 첫 화면이 함께 쓰는 프로젝트 목록. 본문에는 markdown 을 쓸 수 있다.
+# home: true 인 항목만 첫 화면에 나온다.
+
+- id: chillasql
+  name: ChillaSQL
+  home: true
+  icon: /assets/img/projects/chillasql.webp
+  summary: DataGrip 대신 혼자 쓰려고 만든 PostgreSQL 전용 Mac 앱
+  period: 2026.11 ~
+  stack: Tauri 2, Rust, React, TypeScript
+  links:
+    - { label: GitHub, url: "https://github.com/yuiyeong/ChillaSQL" }
+    - { label: 기획서, url: "https://github.com/yuiyeong/ChillaSQL/blob/main/docs/spec.md" }
+  intro: >-
+    저에게 필요한 기능만 담은 DB 클라이언트입니다.
+    다른 DB 지원, 팀 공유, ER 다이어그램은 일부러 만들지 않았습니다.
+  screenshot:
+    src: /assets/img/projects/chillasql-screen.webp
+    alt: ChillaSQL로 예시 카페의 12월 인기 메뉴를 조회한 화면
+    width: 1800
+    height: 1170
+  sections:
+    - title: 할 수 있는 일
+      items:
+        - "**터널을 알아서 켜고 끕니다.** 접속 정보에 SSH 터널 명령을 붙여 두면 앱이 실행하고, 지켜보고, 마지막 세션이 끊기면 정리합니다."
+        - "**SQL을 편하게 씁니다.** 스키마 기반 자동완성, 포맷팅, `:name` 파라미터를 지원하고, 단축키는 DataGrip의 macOS 기본 키맵을 따릅니다."
+        - "**100만 행도 다룹니다.** 결과를 나눠 받아 보이는 행만 그립니다. CSV와 JSON으로 내보낼 수 있습니다."
+        - "**결과 표에서 바로 고칩니다.** 보낼 `UPDATE`를 먼저 보여 주고, 확인한 뒤에 반영합니다."
+    - title: 공들인 점
+      items:
+        - "**실수를 막는 장치:** 위험한 쿼리는 실행 전에 확인합니다. 읽기 전용 접속은 화면이 아니라 DB 서버가 쓰기를 거절하게 했습니다."
+        - "**정확한 SQL 해석:** PostgreSQL의 실제 파서(`pg_query`)로 문장을 나누고 위험한 쿼리를 가려냅니다."
+        - "**안전한 비밀번호:** 비밀번호는 macOS 키체인에만 둡니다. 그래서 접속 설정 파일은 git에 올려도 됩니다."
+
+- id: wtboard
+  name: wtboard
+  home: true
+  icon: /assets/img/projects/wtboard.webp
+  summary: 여러 git worktree의 변경을 한 화면에서 리뷰하는 Mac 앱
+  period: 2026.10 ~
+  stack: Tauri 2, Rust, React, TypeScript, SQLite
+  links:
+    - { label: GitHub, url: "https://github.com/yuiyeong/wtboard" }
+    - { label: 설계 문서, url: "https://github.com/yuiyeong/wtboard/blob/main/docs/draft.md" }
+  intro: >-
+    여러 worktree에서 Claude Code를 동시에 돌리면 각각 무엇을 바꿨는지 따라가기 어렵습니다.
+    그 변경을 GitHub PR처럼 나란히 놓고 실시간으로 보려고 만들었습니다.
+  sections:
+    - title: 할 수 있는 일
+      items:
+        - "**세 가지 범위로 봅니다.** 브랜치 전체, 이번 Claude Code 세션, 마지막 응답이 바꾼 것을 나눠서 볼 수 있습니다."
+        - "**리뷰가 바로 다음 작업이 됩니다.** diff 줄에 코멘트를 달면 그 worktree의 다음 prompt에 자동으로 붙습니다."
+        - "**다시 볼 파일만 남깁니다.** 확인한 파일은 접히고, 이후에 내용이 바뀌면 체크가 저절로 풀립니다."
+        - "**메뉴바에서 확인합니다.** 아직 보지 않은 파일 수가 메뉴바 아이콘에 표시됩니다."
+    - title: 공들인 점
+      items:
+        - "**저장소를 건드리지 않기:** Claude Code의 git 작업과 충돌하지 않도록 앱은 저장소에 아무것도 쓰지 않습니다. git index를 바꾸지 않는지는 테스트로 검증합니다."
+        - "**세션 단위 추적:** git만으로는 어떤 세션이 바꾼 것인지 알 수 없어서, Claude Code hook으로 세션별 기록을 남깁니다."
+        - "**서버 없는 구조:** hook과 앱은 파일로 통신합니다. 앱이 꺼져 있어도 기록이 쌓입니다."
+
+- id: b0
+  name: B0 (비제로)
+  summary: 지하 0층에서 비행선을 타고 떠나는 온라인 커뮤니티
+  period: 2025.11 ~ 2026.02 (종료)
+  stack: FastAPI, PostgreSQL, Redis, Celery, React, TypeScript
+  links:
+    - { label: 기획 문서, url: "https://github.com/yuiyeong/bzero" }
+    - { label: 백엔드, url: "https://github.com/yuiyeong/bzero-api" }
+    - { label: 웹, url: "https://github.com/yuiyeong/bzero-web" }
+  intro: >-
+    가상의 도시를 여행하며 게스트하우스에서 다른 여행자와 이야기하고, 숙소에서 일기와 문답지로 자신을 돌아보는 서비스입니다.
+    일상에서 벗어나 쉬고 싶은 20~30대 직장인을 생각하며 둘이서 만들었습니다.
+  images:
+    - { src: /assets/img/projects/b0-terminal.webp, alt: 노을 지는 구름 위를 나는 비행선 갑판, caption: 비행선 }
+    - { src: /assets/img/projects/b0-city.webp, alt: 노을빛 항구 도시, caption: 도시 }
+    - { src: /assets/img/projects/b0-living-room.webp, alt: 조명이 켜진 게스트하우스 사랑방, caption: 사랑방 }
+  sections:
+    - title: 제가 한 일
+      items:
+        - "**기획과 설계:** 서비스 기획 문서, 도메인 모델, ERD, 디자인 시스템을 작성했습니다."
+        - "**백엔드:** 비행선 티켓, 게스트하우스 체크인, 일기와 문답지, 일일 보상을 FastAPI로 구현했습니다."
+        - "**웹:** 온보딩, 인증, 티켓 화면과 Socket.IO 실시간 채팅을 React로 만들었습니다."
+    - title: 공들인 점
+      items:
+        - "**사라지지 않는 예약 작업:** 도착과 체크인을 Celery로 자동화하면서, worker가 다시 시작될 때 예약해 둔 작업이 사라지는 문제를 해결했습니다."
+        - "**기다림 없는 채팅:** 메시지를 보내면 서버 응답을 기다리지 않고 화면에 먼저 보여 줍니다."
+
+- id: ticketing
+  name: 콘서트 좌석 예매 서비스
+  summary: 한꺼번에 몰리는 예매 요청을 처리하는 백엔드 서버
+  period: 2024.06 ~ 2024.08
+  stack: Kotlin, Spring Boot, MySQL, Redis, Kafka
+  links:
+    - { label: GitHub, url: "https://github.com/yuiyeong/ticketing-service" }
+    - { label: 동시성 제어 보고서, url: "https://github.com/yuiyeong/ticketing-service/blob/main/docs/report_of_race_condition.md" }
+    - { label: 부하 테스트 보고서, url: "https://github.com/yuiyeong/ticketing-service/blob/main/docs/report_about_load_test.md" }
+  intro: >-
+    티켓이 열리는 순간 요청이 몰려도 같은 좌석이 두 번 팔리지 않게 하는 것이 목표였습니다.
+    여러 방법을 직접 구현해 비교하고, 그 결과로 설계를 정했습니다.
+  sections:
+    - title: 풀어 본 문제
+      items:
+        - "**공정한 순서:** Redis Sorted Set으로 대기열을 만들어 순서대로 입장하게 했습니다."
+        - "**중복 예매:** Redis 분산 락과 DB 비관적 락을 함께 써서 같은 좌석을 동시에 잡지 못하게 했습니다."
+        - "**결제 후 처리:** Transactional Outbox 패턴과 Kafka로 결제 이벤트가 빠지지 않게 했습니다."
+        - "**느린 조회:** 콘서트 목록을 캐싱해 응답 시간을 401ms에서 43.3ms로 줄였습니다."
+    - title: 확인한 결과
+      items:
+        - "가상 사용자 5,000명으로 부하를 주었을 때 성공한 예약 30,949건의 데이터가 모두 정확했습니다."
+        - "반면 요청의 90%를 2초 안에 처리한다는 목표는 이루지 못했습니다(실제 12.28초)."
+  table:
+    caption: 동시 사용자 5,000명일 때 잠금 방식별 처리 시간
+    head: [방식, 시간]
+    rows:
+      - [분산 락 + 비관적 락, "1,825ms"]
+      - [낙관적 락, "3,264ms"]
+      - [비관적 락, "4,382ms"]

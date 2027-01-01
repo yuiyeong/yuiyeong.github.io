@@ -1,0 +1,11 @@
+---
+title: Projects
+icon: fas fa-toolbox
+order: 1
+---
+
+<p>필요해서, 혹은 궁금해서 직접 만든 것들입니다.</p>
+
+{% for project in site.data.projects %}
+  {% include project.html project=project %}
+{% endfor %}
