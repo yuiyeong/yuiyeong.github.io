@@ -1,0 +1,16 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>
+  * { margin: 0; }
+  body { width: 1200px; height: 630px; overflow: hidden; }
+  canvas { display: block; width: 1200px; height: 630px; image-rendering: pixelated; }
+</style>
+<canvas id="cover" width="2400" height="1260"></canvas>
+<script src="parts.js"></script>
+<script>
+  // cover.html?<장면 이름> 으로 연다. 장면 파일은 scene() 함수를 둔다.
+  const script = document.createElement('script');
+  script.src = `scenes/${location.search.slice(1)}.js`;
+  script.onload = () => scene();
+  document.body.append(script);
+</script>
