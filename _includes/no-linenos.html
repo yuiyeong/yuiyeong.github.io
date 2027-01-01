@@ -1,0 +1,26 @@
+{% comment %}
+  Chirpy 7.2.4 의 같은 파일을 대체한다. 글 요약(첫 화면, 관련 글, RSS)과 검색에 쓰는 본문에서
+  코드 줄 번호를 지우고, 접어 둔 <details> 내용(스포일러)도 뺀다.
+{% endcomment %}
+{% comment %}
+  Remove the line number of the code snippet.
+{% endcomment %}
+
+{% assign content = include.content %}
+
+{% if content contains '<td class="rouge-gutter gl"><pre class="lineno">' %}
+  {% assign content = content | replace: '<td class="rouge-gutter gl"><pre class="lineno">', '<!-- <td class="rouge-gutter gl"><pre class="lineno">'%}
+  {% assign content = content | replace: '</td><td class="rouge-code">', '</td> --><td class="rouge-code">' %}
+{% endif %}
+
+{% if content contains '<details' %}
+  {% assign _parts = content | split: '<details' %}
+  {% assign _visible = _parts | first %}
+  {% for _part in _parts offset: 1 %}
+    {% assign _after = _part | split: '</details>' | last %}
+    {% if _part contains '</details>' %}
+      {% assign _visible = _visible | append: _after %}
+    {% endif %}
+  {% endfor %}
+  {% assign content = _visible %}
+{% endif %}

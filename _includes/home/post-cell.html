@@ -1,0 +1,15 @@
+{% assign length = include.post.content | strip_html | size %}
+{% if length < 8000 %}
+  {% assign level = 1 %}
+{% elsif length < 15000 %}
+  {% assign level = 2 %}
+{% elsif length < 22000 %}
+  {% assign level = 3 %}
+{% else %}
+  {% assign level = 4 %}
+{% endif %}
+<a
+  class="cell level-{{ level }}{% if include.chill %} chill{% endif %}"
+  href="{{ include.post.url | relative_url }}"
+  aria-label="{{ include.post.title | strip | escape }}"
+></a>

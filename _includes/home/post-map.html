@@ -1,0 +1,61 @@
+<!-- 모든 글을 주제별로 한 칸씩 보여 주는 지도. 테마의 오른쪽 패널처럼 넓은 화면에서만 보인다. -->
+
+{% assign map_posts = site.posts | reverse %}
+{% assign known = '' | split: '' %}
+
+<aside id="post-map" aria-labelledby="post-map-title">
+  <h2 id="post-map-title">차곡차곡 쌓은 {{ site.posts.size }}편</h2>
+
+  <dl>
+    {% for topic in site.data.topics %}
+      {% assign known = known | concat: topic.categories %}
+      {% capture cells %}
+        {% for post in map_posts %}
+          {% assign first = post.categories | first %}
+          {% if first and topic.categories contains first %}
+            {% include home/post-cell.html post=post chill=topic.chill %}
+          {% endif %}
+        {% endfor %}
+      {% endcapture %}
+      {% if cells contains '<a' %}
+        {% assign slug = topic.categories | first | slugify %}
+        <div>
+          <dt><a href="{{ '/categories/' | append: slug | append: '/' | relative_url }}">{{ topic.name }}</a></dt>
+          <dd>{{ cells }}</dd>
+        </div>
+      {% endif %}
+    {% endfor %}
+
+    {% capture cells %}
+      {% for post in map_posts %}
+        {% assign first = post.categories | first %}
+        {% unless first and known contains first %}
+          {% include home/post-cell.html post=post %}
+        {% endunless %}
+      {% endfor %}
+    {% endcapture %}
+    {% if cells contains '<a' %}
+      <div>
+        <dt>기타</dt>
+        <dd>{{ cells }}</dd>
+      </div>
+    {% endif %}
+  </dl>
+
+  <p class="caption" data-default="한 칸이 글 한 편이고, 회색이 진할수록 긴 글입니다.">한 칸이 글 한 편이고, 회색이 진할수록 긴 글입니다.</p>
+</aside>
+
+<script>
+  (function () {
+    const map = document.getElementById('post-map');
+    const caption = map.querySelector('.caption');
+    const show = (e) => {
+      const cell = e.target.closest('.cell');
+      caption.textContent = cell ? cell.getAttribute('aria-label') : caption.dataset.default;
+    };
+    map.addEventListener('mouseover', show);
+    map.addEventListener('focusin', show);
+    map.addEventListener('mouseleave', show);
+    map.addEventListener('focusout', () => { caption.textContent = caption.dataset.default; });
+  })();
+</script>

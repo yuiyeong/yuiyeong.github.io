@@ -1,0 +1,357 @@
+---
+---
+
+@use 'main
+{%- if jekyll.environment == 'production' -%}
+  .bundle
+{%- endif -%}
+';
+
+/* append your custom style below */
+
+/* 갈무리11 Bold (SIL OFL 1.1). 첫 화면 제목에만 쓰므로 그때만 내려받는다. */
+@font-face {
+  font-family: 'Galmuri11';
+  font-weight: 700;
+  font-display: swap;
+  src: url('https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/Galmuri11-Bold.woff2') format('woff2');
+}
+
+/* 아바타의 털과 발에서 가져온 색 */
+:root {
+  --fur-1: #ccd0da;
+  --fur-2: #9ea4b5;
+  --fur-3: #6c7288;
+  --fur-4: #3f4457;
+  --paw: #d9917f;
+}
+
+#sidebar .site-subtitle {
+  text-wrap: balance;
+  word-break: keep-all;
+}
+
+/* 첫 화면은 오른쪽 패널 없이 전체 폭을 쓴다 */
+#main-wrapper:has(#home-front) {
+  #panel-wrapper {
+    display: none;
+  }
+
+  main,
+  #tail-wrapper {
+    width: 100%;
+  }
+}
+
+.post-rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  li {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid var(--main-border-color);
+  }
+
+  a {
+    flex: 1;
+    color: var(--text-color);
+    line-height: 1.5;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+
+  .topic,
+  time {
+    flex-shrink: 0;
+    color: var(--text-muted-color);
+    font-size: 0.9rem;
+  }
+
+  .topic {
+    display: none;
+    width: 6.5rem;
+
+    @media (min-width: 768px) {
+      display: block;
+    }
+  }
+
+  time {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+#home-more h1 {
+  margin: 2rem 0 1rem;
+  font-size: 1.5rem;
+}
+
+#home-front {
+  padding-top: 2.5rem;
+
+  @media (min-width: 1200px) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 14rem;
+    gap: 3rem;
+    align-items: start;
+  }
+
+  a:hover {
+    color: var(--link-color);
+  }
+
+  h2 {
+    margin: 0 0 1rem;
+    font-size: 1.15rem;
+    font-weight: 600;
+  }
+
+  .intro {
+    margin-bottom: 3.5rem;
+
+    /* 픽셀 글꼴은 12px 의 배수에서 선명하다 */
+    h1 {
+      margin: 0 0 1.25rem;
+      color: var(--fur-4);
+      font-family: 'Galmuri11', 'Source Sans Pro', sans-serif;
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1.5;
+      word-break: keep-all;
+    }
+
+    p {
+      margin: 0;
+      color: var(--text-muted-color);
+      word-break: keep-all;
+    }
+  }
+
+  section {
+    margin-bottom: 3.5rem;
+  }
+
+  .recent {
+    margin-bottom: 0;
+  }
+
+  /* 한 편이면 전체 폭, 두 편이면 반씩, 세 편이면 세 칸 */
+  .columns {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
+    gap: 1.5rem 2rem;
+
+    h3 {
+      margin: 0 0 0.35rem;
+      font-size: 1.35rem;
+
+      a {
+        color: var(--heading-color);
+      }
+    }
+
+    p {
+      margin: 0;
+      word-break: keep-all;
+      text-wrap: balance;
+    }
+
+    .stack {
+      margin-top: 0.35rem;
+      color: var(--text-muted-color);
+      font-size: 0.9rem;
+    }
+  }
+
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+
+    a {
+      font-size: 0.9rem;
+    }
+  }
+
+  @media (min-width: 768px) {
+    .intro h1 {
+      font-size: 36px;
+    }
+  }
+}
+
+#post-map {
+  display: none;
+  padding-left: 1rem;
+  border-left: 1px solid var(--main-border-color);
+  color: var(--text-muted-color);
+  font-size: 0.85rem;
+
+  @media (min-width: 1200px) {
+    display: block;
+  }
+
+  h2 {
+    margin: 0 0 0.75rem;
+    color: var(--label-color);
+    font-size: 0.95rem;
+  }
+
+  dl {
+    display: grid;
+    gap: 0.6rem;
+    margin: 0;
+
+    > div {
+      display: flex;
+      gap: 0.5rem;
+    }
+  }
+
+  dt {
+    flex: 0 0 5.25rem;
+    font-weight: 400;
+    line-height: 16px;
+
+    a {
+      color: inherit;
+    }
+  }
+
+  dd {
+    display: flex;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    gap: 3px;
+    margin: 0;
+  }
+
+  .cell {
+    width: 16px;
+    height: 16px;
+
+    &.level-1 { background: var(--fur-1); }
+    &.level-2 { background: var(--fur-2); }
+    &.level-3 { background: var(--fur-3); }
+    &.level-4 { background: var(--fur-4); }
+    &.chill { background: var(--paw); }
+
+    &:hover,
+    &:focus-visible {
+      outline: 2px solid var(--link-color);
+      outline-offset: 1px;
+    }
+  }
+
+  .caption {
+    min-height: 4.5em;
+    margin: 0.9rem 0 0;
+    font-size: 0.8rem;
+    line-height: 1.5;
+    word-break: keep-all;
+  }
+}
+
+/* Projects 탭 */
+.project {
+  margin-top: 3rem;
+  padding-top: 2.5rem;
+  border-top: 1px solid var(--main-border-color);
+  word-break: keep-all;
+
+  > header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+
+    h2 {
+      margin: 0;
+    }
+
+    p {
+      margin: 0.25rem 0 0;
+      color: var(--text-muted-color);
+    }
+  }
+
+  h3 {
+    margin: 1.75rem 0 0.5rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+  }
+}
+
+.project-icon {
+  flex: 0 0 64px;
+  height: 64px;
+  background: center / contain no-repeat;
+}
+
+.project-facts {
+  margin: 1.25rem 0;
+  font-size: 0.95rem;
+
+  > div {
+    display: flex;
+    gap: 1rem;
+    padding: 0.15rem 0;
+  }
+
+  dt {
+    flex: 0 0 2.5rem;
+    color: var(--text-muted-color);
+    font-weight: 400;
+  }
+
+  dd {
+    margin: 0;
+  }
+}
+
+.project-screenshot {
+  margin: 1.5rem 0;
+
+  img {
+    width: 100%;
+    height: auto;
+  }
+}
+
+.project-images {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 1.5rem 0;
+
+  figure {
+    margin: 0;
+  }
+
+  .img-link {
+    display: block;
+  }
+
+  img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+  }
+
+  figcaption {
+    margin-top: 0.4rem;
+    color: var(--text-muted-color);
+    font-size: 0.85rem;
+    text-align: center;
+  }
+}
+
+.project-table-title {
+  margin: 1.5rem 0 0.5rem;
+  color: var(--text-muted-color);
+  font-size: 0.95rem;
+}

@@ -1,0 +1,13 @@
+{% assign post = include.post %}
+{% assign first = post.categories | first %}
+{% assign topic_name = '기타' %}
+{% if first %}
+  {% for topic in site.data.topics %}
+    {% if topic.categories contains first %}{% assign topic_name = topic.name %}{% endif %}
+  {% endfor %}
+{% endif %}
+<li>
+  <span class="topic">{{ topic_name }}</span>
+  <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+  <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%Y.%m.%d' }}</time>
+</li>

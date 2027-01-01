@@ -1,0 +1,81 @@
+---
+layout: default
+---
+
+<!-- Chirpy 7.2.4 의 _layouts/home.html 을 대체한다. 고정 글이 앞에 오는 순서와 페이지 나누기는 테마와 같다. -->
+
+{% assign pinned = site.posts | where: 'pin', 'true' %}
+{% assign normal = site.posts | where_exp: 'item', 'item.pin != true and item.hidden != true' %}
+{% assign ordered = pinned | concat: normal %}
+{% assign offset = paginator.page | minus: 1 | times: paginator.per_page %}
+{% assign posts = ordered | slice: offset, paginator.per_page %}
+
+{% if paginator.page == 1 %}
+  <div id="home-front">
+    <div class="home-main">
+      <header class="intro">
+        <h1>깊게 파고들고,<br>느긋하게 즐깁니다.</h1>
+        <p>개발하며 배운 것부터 보고, 읽고, 겪은 것까지 제 이야기를 풀어놓는 곳입니다.</p>
+      </header>
+
+      {% if pinned.size > 0 %}
+        <section class="featured" aria-labelledby="featured-title">
+          <h2 id="featured-title">커피 한 잔 거리</h2>
+          <div class="columns">
+            {% for post in posts %}
+              {% if post.pin %}
+                <article>
+                  <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
+                  <p>{% include post-description.html %}</p>
+                </article>
+              {% endif %}
+            {% endfor %}
+          </div>
+        </section>
+      {% endif %}
+
+      <section class="made" aria-labelledby="made-title">
+        <div class="section-head">
+          <h2 id="made-title">만들지 않을 이유가 없어서</h2>
+          <a href="{{ '/projects/' | relative_url }}" aria-label="프로젝트 모두 보기">모두 보기</a>
+        </div>
+        <div class="columns">
+          {% assign projects = site.data.projects | where: 'home', true %}
+          {% for project in projects %}
+            <article>
+              <h3><a href="{{ '/projects/' | relative_url }}#{{ project.id }}">{{ project.name }}</a></h3>
+              <p>{{ project.summary }}</p>
+              <p class="stack">{{ project.stack }}</p>
+            </article>
+          {% endfor %}
+        </div>
+      </section>
+
+      <section class="recent" aria-labelledby="recent-title">
+        <h2 id="recent-title">새로 풀어놓은 이야기</h2>
+        <ul class="post-rows">
+          {% for post in posts %}
+            {% unless post.pin %}
+              {% include home/post-row.html post=post %}
+            {% endunless %}
+          {% endfor %}
+        </ul>
+        {% if paginator.total_pages > 1 %}
+          {% include post-paginator.html %}
+        {% endif %}
+      </section>
+    </div>
+
+    {% include home/post-map.html %}
+  </div>
+{% else %}
+  <div id="home-more">
+    <h1>지난 이야기</h1>
+    <ul class="post-rows">
+      {% for post in posts %}
+        {% include home/post-row.html post=post %}
+      {% endfor %}
+    </ul>
+    {% include post-paginator.html %}
+  </div>
+{% endif %}
