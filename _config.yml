@@ -14,13 +14,12 @@ timezone: Asia/Seoul
 # jekyll-seo-tag settings › https://github.com/jekyll/jekyll-seo-tag/blob/master/docs/usage.md
 # ↓ --------------------------
 
-title: GeekAndChill
+title: Geek.n.Chill
 
-tagline: 기깬칠 aka. GeekAndChill 의 여정
+tagline: Product Engineer의 이런저런 이야기
 
 description: >- 
-  내가 보고 듣고 느끼고 생각한 것들의 모음집
-  RAG, Langchain, FastAPI, Machine Learning, Deeplearning 등 공부한 것들의 기록
+  개발하며 배운 것, 보고 읽은 것, 직접 겪은 일을 풀어놓는 Geek.n.Chill의 블로그입니다.
 
 # Fill in the protocol & hostname for your site.
 # E.g. 'https://username.github.io', note that it does not end with a '/'.
@@ -32,7 +31,7 @@ github:
 social:
   # Change to your full name.
   # It will be displayed as the default author of the posts and the copyright owner in the Footer
-  name: emerge.ncelab_geek.n.chill
+  name: geek.n.chill
   email: joyuiyeong@gmail.com
   links:
     # The first element serves as the copyright owner's link
