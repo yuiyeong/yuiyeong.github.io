@@ -1,5 +1,5 @@
 ---
-title: "ChillaSQL은 왜 만들었을까"
+title: "🐭 ChillaSQL은 왜 만들었을까"
 description: JetBrains 구독 만료를 앞두고, DataGrip 대신 쓸 나만의 SQL 도구를 만들어 본 이야기
 date: 2027-01-01 15:35:00 +0900
 categories: [ PROJECT ]
